@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Zenura uchun 💌</title>
+<meta name="claude:search" content="Zenura ismli qiz uchun telefonga mo‘ljallangan sovg‘a sahifa. Kino premyerasi uslubidagi parda ochilishi bilan boshlanadi, keyin har bir qadam alohida ekranda: kayfiyat tanlash, iliq so‘zlar, she’r, sovg‘a tanlash va sertifikat. Neon yoritish va uchuvchi yuraklar bor. JavaScriptsiz ham ishlaydi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff0f5;--card:rgba(255,255,255,.82);--text:#4a1d3d;--soft:#8a5a7c;--accent:#e11d74;--accent2:#9333ea;--gold:#c8962e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0a22;--card:rgba(44,22,56,.82);--text:#ffe6f2;--soft:#d9aacb;--accent:#ff5fa2;--accent2:#c084fc;--gold:#e6b653}}
+:root[data-theme="dark"]{--bg:#1a0a22;--card:rgba(44,22,56,.82);--text:#ffe6f2;--soft:#d9aacb;--accent:#ff5fa2;--accent2:#c084fc;--gold:#e6b653}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);overflow:hidden}
+.orb{position:fixed;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;transition:background 1.2s;z-index:0}
+#o1{background:#ff7ab8;top:-30vmax;left:-25vmax;animation:fl 12s ease-in-out infinite alternate}
+#o2{background:#b388ff;bottom:-30vmax;right:-25vmax;animation:fl 15s ease-in-out infinite alternate-reverse}
+@keyframes fl{to{transform:translate(8vmax,6vmax) scale(1.1)}}
+#s2:target~#o1{background:#ffd166}#s2:target~#o2{background:#ff7ab8}
+#s3:target~#o1{background:#7ee0ff}#s3:target~#o2{background:#b388ff}
+#s4:target~#o1{background:#ff9aa2}#s4:target~#o2{background:#ffd6a5}
+#s5:target~#o1{background:#9be7a1}#s5:target~#o2{background:#7ee0ff}
+#s6:target~#o1{background:#ffd166}#s6:target~#o2{background:#ff5fa2}
+.screen{position:fixed;top:0;left:0;right:0;bottom:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding:30px 20px 40px;text-align:center;z-index:2;overflow-y:auto}
+.screen:target,.screen.on{display:flex;animation:in .7s}
+@keyframes in{from{opacity:0;transform:translateX(60px) scale(.96)}to{opacity:1;transform:none}}
+.screen>:first-child{margin-top:auto}.screen>:last-child{margin-bottom:auto}
+h1,h2{margin:0 0 12px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 14px rgba(255,95,162,.55))}
+h1{font-size:2.9rem}h2{font-size:1.75rem}
+p{line-height:1.65;font-size:1.05rem;margin:8px 0;max-width:420px}
+.soft{color:var(--soft)}
+.big{font-size:4.2rem;animation:beat 1.3s infinite;filter:drop-shadow(0 0 18px rgba(255,95,162,.8))}
+@keyframes beat{50%{transform:scale(1.15)}}
+.btn{display:inline-block;text-decoration:none;font:inherit;font-size:1.05rem;border:0;border-radius:999px;padding:13px 28px;margin:8px;color:#fff;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 22px rgba(225,29,116,.55),0 8px 20px rgba(147,51,234,.3)}
+.btn:active{transform:scale(.95)}
+.pick{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.pick label{font-size:2rem;padding:10px 16px;border-radius:999px;background:var(--card);box-shadow:0 0 18px rgba(255,95,162,.45);cursor:pointer}
+.rp{min-height:4em;font-style:italic;color:var(--accent);text-shadow:0 0 12px rgba(255,95,162,.4);max-width:420px}
+.rp .r{display:none}
+input[hidden]{display:none}
+#m0:checked~.rp .r0,#m1:checked~.rp .r1,#m2:checked~.rp .r2,#m3:checked~.rp .r3,#g0:checked~.rp .r0,#g1:checked~.rp .r1,#g2:checked~.rp .r2{display:block}
+.pick~.rp .d{display:block}
+input:checked~.rp .d{display:none}
+.cards{display:grid;gap:12px;width:100%;max-width:380px;margin:8px 0}
+details.flip{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 0 24px rgba(147,51,234,.4);cursor:pointer}
+details.flip summary{list-style:none;font-weight:bold;font-size:1.1rem}
+details.flip summary::-webkit-details-marker{display:none}
+details.flip p{margin:8px auto 0}
+.poem{background:var(--card);border-radius:26px;padding:28px 22px;max-width:380px;font-size:1.15rem;line-height:2;font-style:italic;box-shadow:0 0 34px rgba(255,95,162,.5)}
+.cert{width:100%;max-width:400px;padding:12px;background:linear-gradient(135deg,var(--gold),#f6e3a6,var(--gold));border-radius:10px;animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 18px rgba(246,200,90,.5)}to{box-shadow:0 0 46px rgba(246,200,90,.95)}}
+.cert>div{background:var(--bg);border:2px solid var(--gold);padding:24px 14px;border-radius:4px}
+.cert .t{letter-spacing:.35em;font-size:.95rem;color:var(--gold);font-weight:bold}
+.cert .n{font-size:2.4rem;margin:8px 0;font-style:italic;color:var(--accent);text-shadow:0 0 16px rgba(255,95,162,.6)}
+.cert p{margin:6px auto;font-size:1rem}
+.sign{font-style:italic;color:var(--soft);margin-top:12px}
+.orn{color:var(--gold);letter-spacing:.5em;font-size:1.1rem;margin-bottom:6px}
+.stars{color:var(--gold);font-size:1.5rem;letter-spacing:.2em;margin:10px 0;text-shadow:0 0 14px rgba(246,200,90,.9);animation:beat 1.6s infinite}
+.line{width:60%;height:1px;background:var(--gold);margin:18px auto 4px}
+.fh{position:fixed;bottom:-50px;z-index:1;pointer-events:none;font-style:normal;font-size:22px;animation:up 9s linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.fh:nth-of-type(1){left:6%}.fh:nth-of-type(2){left:20%;animation-delay:2s;font-size:30px}.fh:nth-of-type(3){left:34%;animation-delay:5s}.fh:nth-of-type(4){left:48%;animation-delay:1s;font-size:28px}
+.fh:nth-of-type(5){left:62%;animation-delay:4s}.fh:nth-of-type(6){left:76%;animation-delay:7s;font-size:30px}.fh:nth-of-type(7){left:88%;animation-delay:3s}.fh:nth-of-type(8){left:12%;animation-delay:6s;font-size:26px}
+.conf{position:fixed;top:-40px;z-index:6;pointer-events:none;animation:dn linear forwards}
+@keyframes dn{to{transform:translateY(115vh) rotate(360deg)}}
+#intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;justify-content:center;color:#fff;overflow:hidden;text-align:center}
+#cl,#cr{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#7a0f2e 0 18px,#a3163f 18px 36px);transition:transform 1.5s ease-in-out;box-shadow:0 0 40px rgba(0,0,0,.6)}
+#cl{left:0}#cr{right:0}
+#ic{position:relative;z-index:3;padding:20px;transition:opacity .5s}
+#ic .tag{letter-spacing:.3em;font-size:.85rem;color:#f6e3a6;margin:0 auto}
+.ititle{font-size:3.2rem;letter-spacing:.12em;background:none;filter:none;-webkit-text-fill-color:#f6e3a6;color:#f6e3a6;text-shadow:0 0 24px rgba(246,227,166,.7);margin:14px 0}
+#play{background:#f6e3a6;color:#7a0f2e;font-weight:bold;margin-top:22px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+#count{font-size:7rem;font-weight:bold;color:#f6e3a6;text-shadow:0 0 30px rgba(0,0,0,.6)}
+.go .hide{display:none}
+.screen:target~#intro{pointer-events:none;animation:outro 2.2s forwards}
+.screen:target~#intro #cl{transform:translateX(-100%)}
+.screen:target~#intro #cr{transform:translateX(100%)}
+.screen:target~#intro #ic{opacity:0}
+#intro.open{pointer-events:none;animation:outro 2.2s forwards}#intro.open #cl{transform:translateX(-100%)}#intro.open #cr{transform:translateX(100%)}#intro.open #ic{opacity:0}
+@keyframes outro{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
+</style>
+</head>
+<body>
+
+<div class="screen" id="s1">
+  <div class="big">💌</div>
+  <h1>Salom, Zenura!</h1>
+  <p style="font-size:1.3rem;font-style:italic;color:var(--accent)">«Zenura, xush kelibsiz! Bu sayt siz uchun yaratilgan.»</p>
+  <p>Bu sahifa faqat sen uchun tayyorlandi. Har bir tugma seni yangi joyga olib boradi ✨</p>
+  <a class="btn" href="#s2">Ochish 💫</a>
+  
+</div>
+
+<div class="screen" id="s2">
+  <h2>Bugun kayfiyating qanday?</h2>
+  <input type="radio" name="m" id="m0" hidden><input type="radio" name="m" id="m1" hidden><input type="radio" name="m" id="m2" hidden><input type="radio" name="m" id="m3" hidden>
+  <div class="pick"><label for="m0">😊</label><label for="m1">😴</label><label for="m2">🥳</label><label for="m3">😔</label></div>
+  <div class="rp"><p class="d">Birini tanla 👆</p>
+    <p class="r r0">Zo‘r! Yaxshi kayfiyating hammaga yuqadi 🌞</p>
+    <p class="r r1">Dam olib, yaxshilab uxlab ol. Tinchlik senga mos 🌙</p>
+    <p class="r r2">Bayram kayfiyati! Shunday davom et 🎉</p>
+    <p class="r r3">Hammasi o‘tib ketadi. Eslab qol, sen kuchlisan 🤍</p></div>
+  <a class="btn" href="#s3">Keyingisi ➜</a>
+</div>
+
+<div class="screen" id="s3">
+  <h2>Senda yoqqan narsalar</h2>
+  <p class="soft">Kartochkalarni bos 👇</p>
+  <div class="cards">
+    <details class="flip"><summary>🌸 Kulgingga</summary><p>Kulganingda atrofga iliqlik tarqaladi. Kayfiyati yomon odam ham tabassum qiladi.</p></details>
+    <details class="flip"><summary>💬 Gapirishingga</summary><p>Sen bilan yozishish oson va qiziq. Vaqt qanday o‘tganini bilmay qolaman.</p></details>
+    <details class="flip"><summary>✨ Samimiyligingga</summary><p>Sen o‘zingga o‘xshaysan, soxtalik yo‘q. Bu juda kamyob narsa.</p></details>
+    <details class="flip"><summary>🎀 Ismingga</summary><p>Zenura — kam uchraydigan, chiroyli ism. Xuddi o‘zingga o‘xshaydi.</p></details>
+  </div>
+  <a class="btn" href="#s4">Keyingisi ➜</a>
+</div>
+
+<div class="screen" id="s4">
+  <h2>She’r 🌷</h2>
+  <div class="poem">Kulging — bahor shabadasi,<br>Ko‘nglimga ham kirdi ohista.<br>Tanishganimga kam bo‘ldi hali,<br>Ammo esda qolding, Zenura.<br>Har kuning gulday ochilsin,<br>Tilaklaring ro‘yobga chiqsin.</div>
+  <a class="btn" href="#s5">Keyingisi ➜</a>
+</div>
+
+<div class="screen" id="s5">
+  <h2>Sovg‘ani tanla 🎁</h2>
+  <input type="radio" name="g" id="g0" hidden><input type="radio" name="g" id="g1" hidden><input type="radio" name="g" id="g2" hidden>
+  <div class="pick"><label for="g0">🎁</label><label for="g1">🎀</label><label for="g2">🌟</label></div>
+  <div class="rp"><p class="d">Bittasini bos, ichida senga tilak bor 👆</p>
+    <p class="r r0">Kulgingdan hech qachon to‘xtama 😊</p>
+    <p class="r r1">Orzularing bir-bir ro‘yobga chiqsin 🌠</p>
+    <p class="r r2">Atrofingda faqat mehribon odamlar bo‘lsin 🤗</p></div>
+  <a class="btn" href="#s6">Oxirgi sovg‘a ➜</a>
+</div>
+
+<div class="screen" id="s6">
+  <div class="cert"><div>
+    <div class="orn">✦ ❀ ✦</div><div style="font-size:2.6rem">🏅</div>
+    <div class="t">SERTIFIKAT</div>
+    <p class="soft">Ushbu sertifikat</p>
+    <div class="n">Zenura</div>
+    <p>ga, <b>eng chiroyli, eng mehribon va yangi tanish qizga</b> taqdim etiladi</p>
+    <p class="soft">Chiroyli kulgisi, mehribon so‘zlari va yaxshi kayfiyat ulashgani uchun</p>
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <p>🌸 Eng yoqimli tabassum uchun<br>✨ Eng yaxshi kayfiyat uchun<br>💖 Eng iliq so‘zlar uchun<br>🎀 Eng chiroyli ism uchun</p>
+    <div class="line"></div><div class="sign">Sen uchun, samimiy hurmat bilan 💖<br>Sana: <span id="date">14-dekabr, 2026-yil</span></div><div class="orn" style="margin-top:12px">✦ ❀ ✦</div>
+  </div></div>
+  <a class="btn" id="thx" href="#s6">Rahmat deb yurak yuborish 💕</a>
+</div>
+
+<i class="fh">💖</i><i class="fh">🌸</i><i class="fh">💕</i><i class="fh">✨</i><i class="fh">💗</i><i class="fh">🌸</i><i class="fh">💖</i><i class="fh">✨</i>
+<div class="orb" id="o1"></div><div class="orb" id="o2"></div>
+
+<div id="intro"><div id="cl"></div><div id="cr"></div>
+  <div id="ic">
+    <p class="tag hide">🎬 MAXSUS PREMYERA 🎬</p>
+    <h1 class="ititle hide">ZENURA</h1>
+    <p class="tag hide">BOSH ROLDA: SEN ✨</p>
+    <a id="play" class="btn hide" href="#s1">▶ Boshlash</a>
+    
+    <p id="inapp" class="tag hide" style="display:none;margin-top:12px;color:#fff;letter-spacing:.05em;font-size:.95rem;line-height:1.5">⚠️ Ovoz chiqishi uchun o‘ng yuqoridagi ⋯ ni bosib, «Brauzerda ochish» ni tanlang</p>
+    <div id="count"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+var VX=[];function lv(){try{VX=window.speechSynthesis.getVoices()}catch(e){}}lv();try{window.speechSynthesis.onvoiceschanged=lv}catch(e){}
+function chime(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=new A(),t=c.currentTime;[523,659,784,1047,988,1047].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.22);g.gain.linearRampToValueAtTime(.25,t+i*.22+.03);g.gain.exponentialRampToValueAtTime(.001,t+i*.22+.6);o.connect(g);g.connect(c.destination);o.start(t+i*.22);o.stop(t+i*.22+.7)})}catch(e){}}
+function speak(){chime();try{var s=window.speechSynthesis;if(!s)return;lv();var u=new SpeechSynthesisUtterance('Zenura, xush kelibsiz! Bu sayt siz uchun yaratilgan.');var p=VX.find(function(x){return /^uz/i.test(x.lang)})||VX.find(function(x){return /^tr/i.test(x.lang)});if(p){u.voice=p;u.lang=p.lang}u.rate=.85;u.pitch=1.1;u.volume=1;if(s.paused)s.resume();s.speak(u)}catch(e){}}
+function confetti(n){for(var i=0;i<n;i++)(function(i){setTimeout(function(){var c=document.createElement('div');c.className='conf';c.textContent=['🎉','🎊','⭐','✨','💖','🌟'][Math.floor(Math.random()*6)];c.style.left=Math.random()*100+'vw';c.style.fontSize=(18+Math.random()*20)+'px';c.style.animationDuration=(2.5+Math.random()*2.5)+'s';document.body.appendChild(c);setTimeout(function(){c.remove()},5200)},i*50)})(i)}
+try{
+var S=document.querySelectorAll('.screen'),I=document.getElementById('intro'),P=[['#ff7ab8','#b388ff'],['#ffd166','#ff7ab8'],['#7ee0ff','#b388ff'],['#ff9aa2','#ffd6a5'],['#9be7a1','#7ee0ff'],['#ffd166','#ff5fa2']];
+var go=function(id){var k=0;for(var j=0;j<S.length;j++){var on=S[j].id===id;if(on)k=j;S[j].classList.toggle('on',on)}I.classList.add('open');document.getElementById('o1').style.background=P[k][0];document.getElementById('o2').style.background=P[k][1];if(id==='s6')confetti(60)};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#s"]');if(!a||a.id==='play'||a.id==='vox'||a.id==='thx')return;e.preventDefault();go(a.getAttribute('href').slice(1))});
+var MN=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],D=new Date();
+document.getElementById('date').textContent=D.getDate()+'-'+MN[D.getMonth()]+', '+D.getFullYear()+'-yil';
+window.addEventListener('hashchange',function(){if(location.hash==='#s6'&&!S[5].classList.contains('on'))confetti(60)});
+
+document.getElementById('thx').addEventListener('click',function(){confetti(45)});
+
+document.getElementById('play').addEventListener('click',function(e){
+  e.preventDefault();var intro=document.getElementById('intro'),c=document.getElementById('count'),n=3;intro.classList.add('go');
+  (function tick(){if(n>0){c.textContent=n;n--;setTimeout(tick,900)}else{c.textContent='🎬';go('s1')}})();
+});
+}catch(e){}
+})();
+</script>
+</body>
+</html>
